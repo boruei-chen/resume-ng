@@ -1,4 +1,4 @@
-@import 'src/assets/styles/sass/_variables.scss';
+@use 'src/assets/styles/sass/_variables.scss' as *;
 
 .copyright {
   background-color: $palette__copyright-bg-color--primary;

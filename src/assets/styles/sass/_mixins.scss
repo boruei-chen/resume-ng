@@ -1,4 +1,4 @@
-@import 'src/assets/styles/sass/_variables.scss';
+@use 'src/assets/styles/sass/_variables.scss' as *;
 
 @mixin responsive ($breakpoint-id) {
   @if $breakpoint-id == $responsive__breakpoint-id--extra-large {

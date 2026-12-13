@@ -1,4 +1,4 @@
-@import 'src/assets/styles/sass/_variables.scss';
+@use 'src/assets/styles/sass/_variables.scss' as *;
 
 .avatar {
   width: 100%;
