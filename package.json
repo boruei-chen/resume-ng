@@ -32,7 +32,10 @@
     "@angular/build": "^22.3.1",
     "@angular/cli": "~22.3.1",
     "@angular/compiler-cli": "^22.3.3",
+    "@eslint/js": "^10.0.1",
     "@types/jasmine": "~4.3.0",
+    "angular-eslint": "22.8.0",
+    "eslint": "^10.14.0",
     "istanbul-lib-instrument": "^6.0.3",
     "jasmine-core": "~4.5.0",
     "karma": "~6.4.0",
@@ -40,7 +43,8 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.0.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "typescript-eslint": "8.72.2"
   },
   "author": "BO-RUEI CHEN",
   "license": "MIT"
