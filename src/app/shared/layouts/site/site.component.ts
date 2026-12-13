@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener } from '@angular/core';
+import { Component, OnInit, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { SharedService } from 'src/app/core/services/shared/shared.service';
 import { WindowScrollDirectionEnum } from 'src/app/core/enums/browser/window-scroll-direction.enum';
 import { SectionIdEnum as MainPageSectionIdEnum } from 'src/app/features/main/main.component.types';
@@ -8,6 +8,7 @@ import { HeaderState, MainPageState } from './site.component.types';
   selector: 'app-site',
   templateUrl: './site.component.html',
   styleUrls: ['./site.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class SiteComponent implements OnInit {

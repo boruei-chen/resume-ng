@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, HostListener, Input, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
+import { Component, AfterViewInit, HostListener, Input, Output, EventEmitter, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { SharedService } from 'src/app/core/services/shared/shared.service';
 import { SectionIdEnum as MainPageSectionIdEnum } from 'src/app/features/main/main.component.types';
 import { NamesEnum as IconNamesEnum, ColorsEnum as IconColorsEnum } from 'src/app/shared/components/icon/icon.component.types';
@@ -8,6 +8,7 @@ import { Info } from './header.component.types';
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class HeaderComponent implements AfterViewInit {

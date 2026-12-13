@@ -1,9 +1,10 @@
-import { Component, AfterViewInit, HostListener, Input, ViewChild, ElementRef } from '@angular/core';
+import { Component, AfterViewInit, HostListener, Input, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-avatar',
   templateUrl: './avatar.component.html',
   styleUrls: ['./avatar.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AvatarComponent implements AfterViewInit {

@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, Input } from '@angular/core';
+import { Component, AfterViewInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import Swiper, { Autoplay } from 'swiper';
 import { DataSource } from './history-gallery.component.types';
 
@@ -6,6 +6,7 @@ import { DataSource } from './history-gallery.component.types';
   selector: 'app-history-gallery',
   templateUrl: './history-gallery.component.html',
   styleUrls: ['./history-gallery.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class HistoryGalleryComponent implements AfterViewInit {
