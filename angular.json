@@ -65,10 +65,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "resume-ng:build:production"
+              "buildTarget": "resume-ng:build:production"
             },
             "development": {
-              "browserTarget": "resume-ng:build:development"
+              "buildTarget": "resume-ng:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -76,7 +76,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "resume-ng:build"
+            "buildTarget": "resume-ng:build"
           }
         },
         "test": {
