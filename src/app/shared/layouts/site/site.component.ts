@@ -7,7 +7,8 @@ import { HeaderState, MainPageState } from './site.component.types';
 @Component({
   selector: 'app-site',
   templateUrl: './site.component.html',
-  styleUrls: ['./site.component.scss']
+  styleUrls: ['./site.component.scss'],
+  standalone: false
 })
 export class SiteComponent implements OnInit {
   private lastWindowScrollTop: number = 0;

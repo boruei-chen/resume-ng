@@ -49,6 +49,7 @@
           }
         ],
         "@typescript-eslint/no-explicit-any": "off",
+        "@angular-eslint/prefer-standalone": "off",
         "@typescript-eslint/no-inferrable-types": "off",
         "lines-between-class-members": [
           "error",

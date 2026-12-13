@@ -8,7 +8,8 @@ import { SectionInfo, SectionIdEnum } from './main.component.types';
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
-  styleUrls: ['./main.component.scss']
+  styleUrls: ['./main.component.scss'],
+  standalone: false
 })
 export class MainComponent implements OnInit, AfterViewInit {
   @ViewChildren('section') sectionElementRefList: QueryList<ElementRef<HTMLElement>>;

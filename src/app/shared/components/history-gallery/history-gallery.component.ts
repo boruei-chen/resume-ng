@@ -5,7 +5,8 @@ import { DataSource } from './history-gallery.component.types';
 @Component({
   selector: 'app-history-gallery',
   templateUrl: './history-gallery.component.html',
-  styleUrls: ['./history-gallery.component.scss']
+  styleUrls: ['./history-gallery.component.scss'],
+  standalone: false
 })
 export class HistoryGalleryComponent implements AfterViewInit {
   config: Swiper;

@@ -2,7 +2,8 @@ import { Directive, OnInit, Input, Renderer2, ElementRef } from '@angular/core';
 import { CommonService } from 'src/app/core/services/common/common.service';
 
 @Directive({
-  selector: '[appDateCount]'
+  selector: '[appDateCount]',
+  standalone: false
 })
 export class DateCountDirective implements OnInit {
   @Input() startDate: string;

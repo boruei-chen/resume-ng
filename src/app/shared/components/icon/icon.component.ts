@@ -4,7 +4,8 @@ import { NamesEnum, ColorsEnum } from './icon.component.types';
 @Component({
   selector: 'app-icon',
   templateUrl: './icon.component.html',
-  styleUrls: ['./icon.component.scss']
+  styleUrls: ['./icon.component.scss'],
+  standalone: false
 })
 export class IconComponent {
   @Input() name: NamesEnum;
