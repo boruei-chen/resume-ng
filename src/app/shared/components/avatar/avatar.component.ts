@@ -14,7 +14,7 @@ export class AvatarComponent implements AfterViewInit {
   @ViewChild('avatar') avatarElementRef: ElementRef<HTMLDivElement>;
   abbrFontSizeState: number;
 
-  @HostListener('window:resize', ['$event'])
+  @HostListener('window:resize')
   onResize () {
     this.calcAbbrFontSize();
   }

@@ -1,7 +1,7 @@
 <div class="history-gallery">
   <div class="swiper">
     <div class="swiper-wrapper">
-      <ng-container *ngFor="let data of dataSource">
+      @for (data of dataSource; track $index) {
         <div class="swiper-slide">
           <div class="history-gallery__card">
             <div class="history-gallery__card-inner">
@@ -16,15 +16,15 @@
                 <div class="history-gallery__company-name">{{ data.companyName }}</div>
                 <div class="history-gallery__job-title">{{ data.jobTitle }}</div>
                 <ul class="history-gallery__technologies">
-                  <ng-container *ngFor="let technology of data.technologies">
+                  @for (technology of data.technologies; track technology) {
                     <li class="history-gallery__technology-tag">{{ technology.text }}</li>
-                  </ng-container>
+                  }
                 </ul>
               </div>
             </div>
           </div>
         </div>
-      </ng-container>
+      }
     </div>
   </div>
 </div>

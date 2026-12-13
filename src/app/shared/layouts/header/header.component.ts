@@ -22,7 +22,7 @@ export class HeaderComponent implements AfterViewInit {
   iconNamesEnum = IconNamesEnum;
   iconColorsEnum = IconColorsEnum;
 
-  @HostListener('window:resize', ['$event'])
+  @HostListener('window:resize')
   onResize () {
     this.combineHeaderInfo();
     this.handleLargeScreenHideMenu();

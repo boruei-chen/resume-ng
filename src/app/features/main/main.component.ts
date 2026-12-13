@@ -18,7 +18,7 @@ export class MainComponent implements OnInit, AfterViewInit {
   iconColorsEnum = IconColorsEnum;
   pageDataState: MainPageDataResp;
 
-  @HostListener('window:resize', ['$event'])
+  @HostListener('window:resize')
   onResize () {
     this.combineSectionInfoList();
   }

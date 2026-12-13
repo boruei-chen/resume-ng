@@ -1,4 +1,4 @@
-<ng-container *ngIf="pageDataState">
+@if (pageDataState) {
   <div class="main">
     <section #section [attr.data-section-id]="sectionIdEnum.Profile" class="main__section">
       <div class="main-profile">
@@ -7,17 +7,17 @@
         <div class="main-profile__job-title">{{ pageDataState.profile.jobTitle }}</div>
         <div class="main-profile__information">
           <ul class="main-profile__contact-list">
-            <ng-container *ngFor="let contactItem of pageDataState.profile.contactList">
+            @for (contactItem of pageDataState.profile.contactList; track contactItem) {
               <li class="main-profile__contact-item">{{ contactItem.text }}</li>
-            </ng-container>
+            }
           </ul>
           <hr class="main-profile__divider">
           <div class="main-profile__links">
-            <ng-container *ngFor="let link of pageDataState.profile.links">
+            @for (link of pageDataState.profile.links; track link) {
               <a [href]="link.url" target="_blank" class="main-profile__link">
                 <app-icon [name]="link.icon.name" [color]="iconColorsEnum.Grayscale" [class]="'main-profile__' + link.icon.name + '-icon'"></app-icon>
               </a>
-            </ng-container>
+            }
           </div>
         </div>
       </div>
@@ -36,12 +36,12 @@
               <h5 class="main-skills__section-title">{{ pageDataState.skills.frontEnd.title }}</h5>
               <div class="main-skills__section-content">
                 <ul class="main-skills__skill-list">
-                  <ng-container *ngFor="let skill of pageDataState.skills.frontEnd.list">
+                  @for (skill of pageDataState.skills.frontEnd.list; track skill) {
                     <li class="main-skills__skill-item">
                       <app-icon [name]="skill.icon.name" [class]="'main-skills__' + skill.icon.name + '-icon'"></app-icon>
                       <span>{{ skill.text }}</span>
                     </li>
-                  </ng-container>
+                  }
                 </ul>
               </div>
             </div>
@@ -49,9 +49,9 @@
               <h5 class="main-skills__section-title">{{ pageDataState.skills.nodePackages.title }}</h5>
               <div class="main-skills__section-content">
                 <ul class="main-skills__skill-list">
-                  <ng-container *ngFor="let nodePackage of pageDataState.skills.nodePackages.list">
+                  @for (nodePackage of pageDataState.skills.nodePackages.list; track nodePackage) {
                     <li class="main-skills__skill-tag main-skills__skill-tag--node-package">{{ nodePackage.text }}</li>
-                  </ng-container>
+                  }
                 </ul>
               </div>
             </div>
@@ -59,9 +59,9 @@
               <h5 class="main-skills__section-title">{{ pageDataState.skills.others.title }}</h5>
               <div class="main-skills__section-content">
                 <ul class="main-skills__skill-list">
-                  <ng-container *ngFor="let other of pageDataState.skills.others.list">
+                  @for (other of pageDataState.skills.others.list; track other) {
                     <li class="main-skills__skill-tag">{{ other.text }}</li>
-                  </ng-container>
+                  }
                 </ul>
               </div>
             </div>
@@ -74,7 +74,7 @@
         <h2 class="main__section-title">工作經歷</h2>
         <div class="main__section-content">
           <div class="main-work-experience">
-            <ng-container *ngFor="let workExperience of pageDataState.workExperience">
+            @for (workExperience of pageDataState.workExperience; track workExperience) {
               <div class="main-work-experience__item">
                 <div class="main-work-experience__item-header">
                   <div class="main-work-experience__company-logo">
@@ -92,24 +92,24 @@
                   </div>
                 </div>
                 <div class="main-work-experience__item-body">
-                  <ng-container *ngIf="workExperience.preferment.length > 0">
+                  @if (workExperience.preferment.length > 0) {
                     <div class="main-work-experience__preferment">
-                      <ng-container *ngFor="let preferment of workExperience.preferment">
+                      @for (preferment of workExperience.preferment; track preferment) {
                         <div class="main-work-experience__preferment-item">
                           <span>{{ preferment.date }}</span>
                           <span>{{ preferment.jobTitle }}</span>
                         </div>
-                      </ng-container>
+                      }
                     </div>
-                  </ng-container>
+                  }
                   <ul class="main-work-experience__conduct-content">
-                    <ng-container *ngFor="let conductItem of workExperience.conductContent">
+                    @for (conductItem of workExperience.conductContent; track conductItem) {
                       <li class="main-work-experience__conduct-item">{{ conductItem.text }}</li>
-                    </ng-container>
+                    }
                   </ul>
                 </div>
               </div>
-            </ng-container>
+            }
           </div>
         </div>
       </div>
@@ -119,7 +119,7 @@
         <h2 class="main__section-title">專案經歷</h2>
         <div class="main__section-content">
           <div class="main-project-experience">
-            <ng-container *ngFor="let projectExperience of pageDataState.projectExperience">
+            @for (projectExperience of pageDataState.projectExperience; track projectExperience) {
               <div class="main-project-experience__item">
                 <div class="main-project-experience__item-media">
                   <video [autoplay]="true" [muted]="true" [loop]="true">
@@ -130,23 +130,23 @@
                   <div class="main-project-experience__name">{{ projectExperience.name }}</div>
                   <div class="main-project-experience__type">{{ projectExperience.type }}</div>
                   <div class="main-project-experience__technologies">
-                    <ng-container *ngFor="let technology of projectExperience.technologies">
+                    @for (technology of projectExperience.technologies; track technology) {
                       <app-icon [name]="technology.icon.name" [class]="'main-project-experience__' + technology.icon.name + '-icon'"></app-icon>
-                    </ng-container>
+                    }
                   </div>
                   <div class="main-project-experience__node-packages">
-                    <ng-container *ngFor="let nodePackage of projectExperience.nodePackages">
+                    @for (nodePackage of projectExperience.nodePackages; track nodePackage) {
                       <div class="main-project-experience__node-package-tag">{{ nodePackage.text }}</div>
-                    </ng-container>
+                    }
                   </div>
                   <ul class="main-project-experience__conduct-content">
-                    <ng-container *ngFor="let conductItem of projectExperience.conductContent">
+                    @for (conductItem of projectExperience.conductContent; track conductItem) {
                       <li class="main-project-experience__conduct-item">{{ conductItem.text }}</li>
-                    </ng-container>
+                    }
                   </ul>
                 </div>
               </div>
-            </ng-container>
+            }
           </div>
         </div>
       </div>
@@ -156,7 +156,7 @@
         <h2 class="main__section-title">個人專案</h2>
         <div class="main__section-content">
           <div class="main-side-projects">
-            <ng-container *ngFor="let sideProject of pageDataState.sideProjects">
+            @for (sideProject of pageDataState.sideProjects; track sideProject) {
               <div class="main-side-projects__item">
                 <div class="main-side-projects__item-language">
                   <app-icon [name]="sideProject.language.icon.name" [class]="'main-side-projects__' + sideProject.language.icon.name + '-icon'"></app-icon>
@@ -165,25 +165,25 @@
                   <div class="main-side-projects__header">
                     <span class="main-side-projects__name">{{ sideProject.name }}</span>
                     <div class="main-side-projects__links">
-                      <ng-container *ngFor="let link of sideProject.links">
+                      @for (link of sideProject.links; track link) {
                         <a [href]="link.url" target="_blank" class="main-side-projects__link">
                           <app-icon [name]="link.icon.name" [class]="'main-side-projects__' + link.icon.name + '-icon'"></app-icon>
                         </a>
-                      </ng-container>
+                      }
                     </div>
                   </div>
                   <p class="main-side-projects__description">{{ sideProject.description }}</p>
                   <ul class="main-side-projects__conduct-content">
-                    <ng-container *ngFor="let conductItem of sideProject.conductContent">
+                    @for (conductItem of sideProject.conductContent; track conductItem) {
                       <li class="main-side-projects__conduct-item">{{ conductItem.text }}</li>
-                    </ng-container>
+                    }
                   </ul>
                 </div>
               </div>
-            </ng-container>
+            }
           </div>
         </div>
       </div>
     </section>
   </div>
-</ng-container>
+}

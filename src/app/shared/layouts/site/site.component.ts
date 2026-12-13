@@ -23,12 +23,12 @@ export class SiteComponent implements OnInit {
     sectionInfoList: []
   };
 
-  @HostListener('window:scroll', ['$event'])
+  @HostListener('window:scroll')
   onScroll () {
     this.handleHeaderFixed();
   }
 
-  @HostListener('window:wheel', ['$event'])
+  @HostListener('window:wheel')
   onWheelScroll () {
     this.handleHeaderNavActive();
   }
