@@ -78,7 +78,7 @@
               <div class="main-work-experience__item">
                 <div class="main-work-experience__item-header">
                   <div class="main-work-experience__company-logo">
-                    <img [src]="'assets/images/company/' + workExperience.company.logo" [alt]="workExperience.company.name">
+                    <img [src]="'assets/images/company/' + workExperience.company.logo" [alt]="workExperience.company.name" loading="lazy">
                   </div>
                   <div class="main-work-experience__job-information">
                     <div class="main-work-experience__job-title">{{ workExperience.jobTitle }}</div>
@@ -122,7 +122,7 @@
             @for (projectExperience of pageDataState.projectExperience; track projectExperience) {
               <div class="main-project-experience__item">
                 <div class="main-project-experience__item-media">
-                  <img [src]="'assets/images/projects/' + projectExperience.media.cover" [alt]="projectExperience.name">
+                  <img [src]="'assets/images/projects/' + projectExperience.media.cover" [alt]="projectExperience.name" loading="lazy">
                 </div>
                 <div class="main-project-experience__item-content">
                   <div class="main-project-experience__name">{{ projectExperience.name }}</div>
