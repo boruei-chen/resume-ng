@@ -8,7 +8,7 @@
         <div class="main-profile__information">
           <ul class="main-profile__contact-list">
             @for (contactItem of pageDataState.profile.contactList; track contactItem) {
-              <li class="main-profile__contact-item">{{ contactItem.text }}</li>
+              <li>{{ contactItem.text }}</li>
             }
           </ul>
           <hr class="main-profile__divider">
@@ -122,9 +122,7 @@
             @for (projectExperience of pageDataState.projectExperience; track projectExperience) {
               <div class="main-project-experience__item">
                 <div class="main-project-experience__item-media">
-                  <video [autoplay]="true" [muted]="true" [loop]="true">
-                    <source [src]="'assets/videos/projects/' + projectExperience.media.video" type="video/mp4">
-                  </video>
+                  <img [src]="'assets/images/projects/' + projectExperience.media.cover" [alt]="projectExperience.name">
                 </div>
                 <div class="main-project-experience__item-content">
                   <div class="main-project-experience__name">{{ projectExperience.name }}</div>
@@ -134,11 +132,13 @@
                       <app-icon [name]="technology.icon.name" [class]="'main-project-experience__' + technology.icon.name + '-icon'"></app-icon>
                     }
                   </div>
-                  <div class="main-project-experience__node-packages">
-                    @for (nodePackage of projectExperience.nodePackages; track nodePackage) {
-                      <div class="main-project-experience__node-package-tag">{{ nodePackage.text }}</div>
-                    }
-                  </div>
+                  @if (projectExperience.nodePackages.length > 0) {
+                    <div class="main-project-experience__node-packages">
+                      @for (nodePackage of projectExperience.nodePackages; track nodePackage) {
+                        <div class="main-project-experience__node-package-tag">{{ nodePackage.text }}</div>
+                      }
+                    </div>
+                  }
                   <ul class="main-project-experience__conduct-content">
                     @for (conductItem of projectExperience.conductContent; track conductItem) {
                       <li class="main-project-experience__conduct-item">{{ conductItem.text }}</li>

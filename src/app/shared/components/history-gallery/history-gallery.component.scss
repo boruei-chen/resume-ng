@@ -72,6 +72,7 @@
     display: flex;
     flex-direction: row;
     align-items: center;
+    column-gap: .3125rem;
   }
   &__technology-tag {
     border: 1px solid rgba($palette__base-white, .5);
@@ -80,9 +81,6 @@
     line-height: 1;
     box-sizing: border-box;
     padding: .3125rem .625rem;
-    &:not(:last-child) {
-      margin-right: .3125rem;
-    }
   }
   @include responsive ($responsive__breakpoint-id--medium) {
     &__card {

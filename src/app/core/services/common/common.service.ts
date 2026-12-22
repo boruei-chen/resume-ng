@@ -5,10 +5,10 @@ import moment from 'moment';
   providedIn: 'root'
 })
 export class CommonService {
-  calculateRangeDate (startDate: string, endDate: string) {
-    const momentStartDate = startDate ? moment(startDate, 'YYYY/MM/DD') : moment();
-    const momentEndDate = endDate ? moment(endDate, 'YYYY/MM/DD') : moment();
-    const diff = momentEndDate.diff(momentStartDate, 'months');
+  calculateDuration (startDate: string, endDate: string | null) {
+    const start = (startDate ? moment(startDate, 'YYYY/MM') : moment()).startOf('month');
+    const end = (endDate ? moment(endDate, 'YYYY/MM') : moment()).startOf('month');
+    const diff = end.diff(start, 'months') + 1;
     const years = Math.floor(diff / 12);
     const months = diff % 12;
     return `${years} 年 ${months} 個月`;

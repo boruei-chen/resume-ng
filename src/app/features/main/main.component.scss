@@ -79,11 +79,7 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-  }
-  &__contact-item {
-    &:not(:last-child) {
-      margin-right: 2.5rem;
-    }
+    column-gap: 2.5rem;
   }
   &__divider {
     width: 1px;
@@ -96,6 +92,7 @@
     display: flex;
     flex-direction: row;
     align-items: center;
+    column-gap: .9375rem;
   }
   &__link {
     opacity: .65;
@@ -104,13 +101,6 @@
     flex-direction: row;
     &:hover {
       opacity: 1;
-    }
-    &:not(:last-child) {
-      margin-right: .9375rem;
-    }
-    #{$root}__instagram-icon {
-      width: 30px;
-      height: 30px;
     }
     #{$root}__linkedin-icon {
       width: 28px;
@@ -140,23 +130,17 @@
     &__information {
       margin-top: 1.25rem;
     }
-    &__contact-item {
-      &:not(:last-child) {
-        margin-right: 1.5625rem;
-      }
+    &__contact-list {
+      column-gap: 1.5625rem;
     }
     &__divider {
       height: 20px;
       margin: 0 1.5625rem;
     }
+    &__links {
+      column-gap: .75rem;
+    }
     &__link {
-      &:not(:last-child) {
-        margin-right: .75rem;
-      }
-      #{$root}__instagram-icon {
-        width: 25px;
-        height: 25px;
-      }
       #{$root}__linkedin-icon {
         width: 23px;
         height: 23px;
@@ -199,13 +183,15 @@
     }
     &:nth-child(1) {
       #{$root}__skill-list {
-        margin-bottom: -1.25rem;
+        row-gap: 1.25rem;
+        column-gap: 2.5rem;
       }
     }
     &:nth-child(2),
     &:nth-child(3) {
       #{$root}__skill-list {
-        margin-bottom: -.3125rem;
+        row-gap: .3125rem;
+        column-gap: .3125rem;
       }
     }
   }
@@ -228,13 +214,9 @@
     align-items: center;
   }
   &__skill-item {
-    margin-bottom: 1.25rem;
     display: flex;
     flex-direction: row;
     align-items: center;
-    &:not(:last-child) {
-      margin-right: 2.5rem;
-    }
     #{$root}__html-icon {
       width: 36.09px;
       height: 40px;
@@ -255,8 +237,16 @@
       width: 44.9px;
       height: 41px;
     }
+    #{$root}__nextjs-icon {
+      width: 41px;
+      height: 41px;
+    }
     #{$root}__angular-icon {
-      width: 39.21px;
+      width: 38.77px;
+      height: 41px;
+    }
+    #{$root}__nodejs-icon {
+      width: 36.23px;
       height: 41px;
     }
     span {
@@ -269,11 +259,7 @@
     border-radius: 13px;
     line-height: 1;
     box-sizing: border-box;
-    margin-bottom: .3125rem;
     padding: .3125rem .625rem;
-    &:not(:last-child) {
-      margin-right: .3125rem;
-    }
     &--node-package {
       background-color: $palette__tag-bg-color--nodepkg;
       color: $palette__tag-font-color--nodepkg;
@@ -286,7 +272,8 @@
       }
       &:nth-child(1) {
         #{$root}__skill-list {
-          margin-bottom: -.9375rem;
+          row-gap: .9375rem;
+          column-gap: 1.875rem;
         }
       }
     }
@@ -297,10 +284,6 @@
       margin-top: .625rem;
     }
     &__skill-item {
-      margin-bottom: .9375rem;
-      &:not(:last-child) {
-        margin-right: 1.875rem;
-      }
       #{$root}__html-icon {
         width: 31.57px;
         height: 35px;
@@ -321,8 +304,16 @@
         width: 39.42px;
         height: 36px;
       }
+      #{$root}__nextjs-icon {
+        width: 36px;
+        height: 36px;
+      }
       #{$root}__angular-icon {
-        width: 34.42px;
+        width: 34.04px;
+        height: 36px;
+      }
+      #{$root}__nodejs-icon {
+        width: 31.81px;
         height: 36px;
       }
       span {
@@ -342,6 +333,7 @@
     display: flex;
     flex-direction: row;
     align-items: center;
+    column-gap: 2.5rem;
   }
   &__item-body {
     margin-left: calc(100px + 2.5rem);
@@ -356,21 +348,19 @@
     }
   }
   &__job-information {
-    margin-left: 2.5rem;
     display: flex;
     flex-direction: column;
+    row-gap: .3125rem;
   }
   &__job-title {
     font-size: 1.25rem;
   }
   &__company-name {
     color: $palette__site-font-color--secondary;
-    margin-top: .3125rem;
   }
   &__period {
     color: $palette__site-font-color--secondary;
     font-size: .875rem;
-    margin-top: .3125rem;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -449,6 +439,9 @@
     border-radius: 10px;
     margin: 0;
     padding: .9375rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    row-gap: .4375rem;
   }
   &__conduct-item {
     color: $palette__site-font-color--secondary;
@@ -456,9 +449,6 @@
     line-height: 1.25;
     display: flex;
     flex-direction: row;
-    &:not(:last-child) {
-      margin-bottom: .4375rem;
-    }
     &::before {
       content: '';
       width: 3px;
@@ -477,15 +467,15 @@
         margin-bottom: 2.1875rem;
       }
     }
+    &__item-header {
+      column-gap: 1.5625rem;
+    }
     &__item-body {
       margin-left: calc(80px + 1.5625rem);
     }
     &__company-logo {
       width: 80px;
       height: 80px;
-    }
-    &__job-information {
-      margin-left: 1.5625rem;
     }
     &__job-title {
       font-size: 1.125rem;
@@ -518,12 +508,10 @@
     }
     &__conduct-content {
       padding: .625rem .9375rem;
+      row-gap: .3125rem;
     }
     &__conduct-item {
       font-size: .75rem;
-      &:not(:last-child) {
-        margin-bottom: .3125rem;
-      }
     }
   }
   @include responsive ($responsive__breakpoint-id--small) {
@@ -544,6 +532,8 @@
     display: flex;
     flex-direction: row;
     align-items: flex-start;
+    row-gap: .9375rem;
+    column-gap: 2.5rem;
     &:not(:last-child) {
       margin-bottom: 3.125rem;
     }
@@ -555,14 +545,13 @@
     border-radius: 15px;
     box-shadow: 0 8px 20px rgba($palette__base-black, .15);
     overflow: hidden;
-    video {
+    img {
       width: 100%;
       vertical-align: top;
     }
   }
   &__item-content {
     width: calc(100% - (49.107142% + 2.5rem));
-    margin-left: 2.5rem;
   }
   &__name {
     font-size: 1.25rem;
@@ -576,30 +565,35 @@
     display: flex;
     flex-direction: row;
     align-items: center;
+    column-gap: .625rem;
     #{$root}__react-icon {
       width: 44.9px;
       height: 41px;
     }
-    #{$root}__angular-icon {
-      width: 39.21px;
+    #{$root}__nextjs-icon {
+      width: 41px;
       height: 41px;
+    }
+    #{$root}__angular-icon {
+      width: 38.77px;
+      height: 41px;
+    }
+    #{$root}__javascript-icon {
+      width: 40px;
+      height: 40px;
     }
     #{$root}__typescript-icon {
       width: 40px;
       height: 40px;
     }
-    & > * {
-      &:not(:last-child) {
-        margin-right: .625rem;
-      }
-    }
   }
   &__node-packages {
-    margin: .9375rem 0 -.3125rem 0;
+    margin-top: .9375rem;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
+    gap: .3125rem;
   }
   &__node-package-tag {
     background-color: $palette__tag-bg-color--nodepkg;
@@ -607,16 +601,15 @@
     color: $palette__tag-font-color--nodepkg;
     font-size: .75rem;
     line-height: 1;
-    margin-bottom: .3125rem;
     padding: .3125rem .625rem;
-    &:not(:last-child) {
-      margin-right: .3125rem;
-    }
   }
   &__conduct-content {
     list-style: none;
-    margin: .625rem 0 0 0;
+    margin: .9375rem 0 0 0;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+    row-gap: .4375rem;
   }
   &__conduct-item {
     color: $palette__site-font-color--secondary;
@@ -624,9 +617,6 @@
     line-height: 1.25;
     display: flex;
     flex-direction: row;
-    &:not(:last-child) {
-      margin-bottom: .4375rem;
-    }
     &::before {
       content: '';
       width: 3px;
@@ -652,36 +642,38 @@
     }
     &__item-content {
       width: 100%;
-      margin-top: .9375rem;
-      margin-left: 0;
     }
     &__name {
       font-size: 1.125rem;
     }
     &__technologies {
+      column-gap: .5rem;
       #{$root}__react-icon {
         width: 36.12px;
         height: 33px;
       }
-      #{$root}__angular-icon {
-        width: 31.55px;
+      #{$root}__nextjs-icon {
+        width: 33px;
         height: 33px;
+      }
+      #{$root}__angular-icon {
+        width: 31.2px;
+        height: 33px;
+      }
+      #{$root}__javascript-icon {
+        width: 32px;
+        height: 32px;
       }
       #{$root}__typescript-icon {
         width: 32px;
         height: 32px;
       }
-      & > * {
-        &:not(:last-child) {
-          margin-right: .5rem;
-        }
-      }
+    }
+    &__conduct-content {
+      row-gap: .3125rem;
     }
     &__conduct-item {
       font-size: .75rem;
-      &:not(:last-child) {
-        margin-bottom: .3125rem;
-      }
     }
   }
   @include responsive ($responsive__breakpoint-id--small) {
@@ -698,6 +690,7 @@
     display: flex;
     flex-direction: row;
     align-items: flex-start;
+    column-gap: 2.5rem;
     &:not(:last-child) {
       margin-bottom: 3.125rem;
     }
@@ -716,7 +709,7 @@
       height: 41px;
     }
     #{$root}__angular-icon {
-      width: 39.21px;
+      width: 38.77px;
       height: 41px;
     }
     #{$root}__typescript-icon {
@@ -729,8 +722,7 @@
     }
   }
   &__item-content {
-    width: calc(100% - (100px + 2.5rem));
-    margin-left: 2.5rem;
+    flex: 1;
   }
   &__header {
     display: flex;
@@ -789,6 +781,9 @@
     list-style: none;
     margin: .9375rem 0 0 0;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+    row-gap: .4375rem;
   }
   &__conduct-item {
     color: $palette__site-font-color--secondary;
@@ -796,9 +791,6 @@
     line-height: 1.25;
     display: flex;
     flex-direction: row;
-    &:not(:last-child) {
-      margin-bottom: .4375rem;
-    }
     &::before {
       content: '';
       width: 3px;
@@ -813,6 +805,7 @@
   }
   @include responsive ($responsive__breakpoint-id--medium) {
     &__item {
+      column-gap: 1.5625rem;
       &:not(:last-child) {
         margin-bottom: 2.1875rem;
       }
@@ -826,7 +819,7 @@
         height: 33px;
       }
       #{$root}__angular-icon {
-        width: 31.55px;
+        width: 31.2px;
         height: 33px;
       }
       #{$root}__typescript-icon {
@@ -837,10 +830,6 @@
         width: 32px;
         height: 32px;
       }
-    }
-    &__item-content {
-      width: calc(100% - (80px + 1.5625rem));
-      margin-left: 1.5625rem;
     }
     &__header {
       flex-direction: column;
@@ -878,12 +867,10 @@
     }
     &__conduct-content {
       margin-top: .75rem;
+      row-gap: .3125rem;
     }
     &__conduct-item {
       font-size: .75rem;
-      &:not(:last-child) {
-        margin-bottom: .3125rem;
-      }
     }
   }
   @include responsive ($responsive__breakpoint-id--small) {

@@ -30,6 +30,7 @@
     display: flex;
     flex-direction: row;
     align-items: center;
+    column-gap: 1.875rem;
   }
   &__nav-avatar {
     width: 50px;
@@ -46,7 +47,6 @@
     width: 30px;
     height: 30px;
     opacity: .65;
-    margin-left: 1.875rem;
     transition: all .35s ease-out;
     &:hover {
       opacity: 1;
@@ -62,19 +62,17 @@
   }
   &__nav-list {
     list-style: none;
-    margin: 0 0 0 1.875rem;
+    margin: 0;
     padding: 0;
     display: flex;
     flex-direction: row;
     align-items: center;
+    column-gap: 1.875rem;
   }
   &__nav-item {
     opacity: .65;
     transition: all .35s ease-out;
     cursor: pointer;
-    &:not(:last-child) {
-      margin-right: 1.875rem;
-    }
     &:hover {
       opacity: 1;
     }
@@ -136,13 +134,11 @@
     display: flex;
     flex-direction: row;
     align-items: center;
+    column-gap: 1.25rem;
   }
   &__contact-item {
     font-size: .75rem;
     opacity: .45;
-    &:not(:last-child) {
-      margin-right: 1.25rem;
-    }
   }
   &__divider {
     width: 1px;
@@ -155,15 +151,13 @@
     display: flex;
     flex-direction: row;
     align-items: center;
+    column-gap: .625rem;
   }
   &__link {
     opacity: .45;
     transition: all .35s ease-out;
     &:hover {
       opacity: .75;
-    }
-    &:not(:last-child) {
-      margin-right: .625rem;
     }
   }
   &__menu {
@@ -223,14 +217,14 @@
     list-style: none;
     margin: 0;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.25rem;
   }
   &__menu-nav-item {
     opacity: .65;
     transition: all .35s ease-out;
     cursor: pointer;
-    &:not(:last-child) {
-      margin-bottom: 1.25rem;
-    }
     &:hover {
       opacity: 1;
     }
@@ -283,6 +277,7 @@
     }
     &__nav {
       width: calc(100% - (18px + 1.25rem));
+      column-gap: 0;
     }
     &__nav-avatar {
       width: 45px;
@@ -293,7 +288,6 @@
     &__nav-gallery-icon {
       width: 25px;
       height: 25px;
-      margin-left: 0;
     }
     &__nav-list {
       display: none;
@@ -319,19 +313,17 @@
     &__inner {
       padding: 0 1.25rem;
     }
+    &__contact-list {
+      column-gap: .75rem;
+    }
     &__contact-item {
       font-size: .625rem;
-      &:not(:last-child) {
-        margin-right: .75rem;
-      }
     }
     &__divider {
       margin: 0 .9375rem;
     }
-    &__link {
-      &:not(:last-child) {
-        margin-right: .4375rem;
-      }
+    &__links {
+      column-gap: .4375rem;
     }
   }
 }

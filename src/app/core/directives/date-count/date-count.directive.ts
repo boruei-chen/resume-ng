@@ -7,7 +7,7 @@ import { CommonService } from 'src/app/core/services/common/common.service';
 })
 export class DateCountDirective implements OnInit {
   @Input() startDate: string;
-  @Input() endDate: string;
+  @Input() endDate: string | null;
 
   constructor (
     private commonService: CommonService,
@@ -16,7 +16,7 @@ export class DateCountDirective implements OnInit {
   ) { }
 
   ngOnInit () {
-    const text = this.commonService.calculateRangeDate(this.startDate, this.endDate);
+    const text = this.commonService.calculateDuration(this.startDate, this.endDate);
     this.renderer.setProperty(this.elementRef.nativeElement, 'innerText', text);
   }
 }

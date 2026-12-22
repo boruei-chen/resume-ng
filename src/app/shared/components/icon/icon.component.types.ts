@@ -1,5 +1,4 @@
 export enum NamesEnum {
-  Instagram = 'instagram',
   LinkedIn = 'linkedin',
   GitHub = 'github',
   npm = 'npm',
@@ -8,7 +7,9 @@ export enum NamesEnum {
   JavaScript = 'javascript',
   TypeScript = 'typescript',
   React = 'react',
+  NextJs = 'nextjs',
   Angular = 'angular',
+  NodeJs = 'nodejs',
   Storybook = 'storybook',
   Gallery = 'gallery',
   Redirect = 'redirect'
